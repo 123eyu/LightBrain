@@ -12,7 +12,7 @@ import (
 func (m *model) openBrain() tea.Cmd {
 	path := config.BrainPath()
 	if path == "" {
-		m.append(errStyle.Render("/brain: cannot locate ~/.liveagent"))
+		m.append(errStyle.Render("/brain: cannot locate ~/.lightai"))
 		return nil
 	}
 	c, err := editor.Command(path)
@@ -30,7 +30,7 @@ func (m *model) openBrain() tea.Cmd {
 func (m *model) openSystem() tea.Cmd {
 	path := config.SystemPath()
 	if path == "" {
-		m.append(errStyle.Render("/system: cannot locate ~/.liveagent"))
+		m.append(errStyle.Render("/system: cannot locate ~/.lightai"))
 		return nil
 	}
 	c, err := editor.Command(path)

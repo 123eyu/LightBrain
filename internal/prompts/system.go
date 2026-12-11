@@ -106,7 +106,7 @@ Here is some useful information about the environment you are running in:
 		}
 	}
 	if extra := config.BrainInstructions(); extra != "" {
-		prompt += "\n\nStanding instructions from the user (~/.liveagent/brain.md — treat as user rules):\n" + extra
+		prompt += "\n\nStanding instructions from the user (~/.lightai/brain.md — treat as user rules):\n" + extra
 	}
 	for _, file := range config.InstructionFiles(wd) {
 		if file.User {

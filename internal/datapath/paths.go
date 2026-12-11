@@ -2,6 +2,7 @@ package datapath
 
 import (
 	"crypto/sha256"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -13,9 +14,22 @@ import (
 const (
 	LiveAgentHomeEnv = "LIVEAGENT_HOME"
 	LegacyHomeEnv    = "K_BRAIN_HOME"
-	LiveAgentDirName = ".liveagent"
-	LegacyDirName    = ".k-brain"
+	// LiveAgentDirName is the directory name LightAI uses now, for the global
+	// data directory and for the project-scoped one.
+	LiveAgentDirName = ".lightai"
+	// LegacyDirName is the oldest directory name; it is imported once and never
+	// written again.
+	LegacyDirName = ".k-brain"
+	// UpstreamDirName is the directory name used before the LightAI rename.
+	UpstreamDirName = ".liveagent"
+	// RenamedDirName is the directory name used between UpstreamDirName and
+	// LiveAgentDirName.
+	RenamedDirName = ".light-brain"
 )
+
+// legacyDirNames lists every directory name earlier releases used, newest
+// first: an import never overwrites, so the first source to provide a file wins.
+var legacyDirNames = []string{RenamedDirName, UpstreamDirName, LegacyDirName}
 
 // UserDir resolves the global data directory and imports legacy entries without
 // replacing files already present in the new directory.
@@ -28,9 +42,9 @@ func UserDir() (string, error) {
 	return Resolve(home, preferred, legacy)
 }
 
-// LegacyUserDir is the pre-LiveAgent global directory (~/.k-brain) that is
-// imported once. Under `go test` it is "" unless the home directory is a
-// temporary one: tests must not read a developer's real data.
+// LegacyUserDir is the oldest global directory (~/.k-brain) that is imported
+// once. Under `go test` it is "" unless the home directory is a temporary one:
+// tests must not read a developer's real data.
 func LegacyUserDir() string {
 	home, err := os.UserHomeDir()
 	if err != nil || home == "" {
@@ -41,6 +55,25 @@ func LegacyUserDir() string {
 		return ""
 	}
 	return dir
+}
+
+// LegacyUserDirs lists every global directory earlier releases used, newest
+// first. A directory outside the system temporary directory is left out under
+// `go test`, exactly like LegacyUserDir.
+func LegacyUserDirs() []string {
+	home, err := os.UserHomeDir()
+	if err != nil || home == "" {
+		return nil
+	}
+	dirs := make([]string, 0, len(legacyDirNames))
+	for _, name := range legacyDirNames {
+		dir := filepath.Join(home, name)
+		if testing.Testing() && !InTempDir(dir) {
+			continue
+		}
+		dirs = append(dirs, dir)
+	}
+	return dirs
 }
 
 func Resolve(home, preferred, legacyOverride string) (string, error) {
@@ -54,28 +87,48 @@ func Resolve(home, preferred, legacyOverride string) (string, error) {
 		return "", fmt.Errorf("user home is unavailable")
 	}
 	dir := filepath.Join(home, LiveAgentDirName)
-	legacy := filepath.Join(home, LegacyDirName)
-	if err := Migrate(legacy, dir); err != nil {
-		return "", err
+	for _, name := range legacyDirNames {
+		if err := Migrate(filepath.Join(home, name), dir); err != nil {
+			return "", err
+		}
 	}
 	return ensureUserDir(dir)
 }
 
 func ensureUserDir(dir string) (string, error) {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
-		return "", fmt.Errorf("create LiveAgent data directory %q: %w", dir, err)
+		return "", fmt.Errorf("create LightAI data directory %q: %w", dir, err)
 	}
 	return dir, nil
 }
 
-// ProjectDir returns the project-scoped data directory. It uses .liveagent
-// exclusively; .k-brain remains available for one-way prompt compatibility.
+// ProjectDir returns the project-scoped data directory. It uses .lightai
+// exclusively; the directory names earlier releases used remain available for
+// one-way prompt compatibility.
 func ProjectDir(project string) string { return filepath.Join(project, LiveAgentDirName) }
 
 func LegacyProjectDir(project string) string { return filepath.Join(project, LegacyDirName) }
 
+// LegacyProjectDirs lists every project directory name earlier releases used,
+// newest first.
+func LegacyProjectDirs(project string) []string {
+	dirs := make([]string, 0, len(legacyDirNames))
+	for _, name := range legacyDirNames {
+		dirs = append(dirs, filepath.Join(project, name))
+	}
+	return dirs
+}
+
+// MigrateProjectDir imports every earlier project directory once, without
+// replacing files already present in the current one.
 func MigrateProjectDir(project string) error {
-	return Migrate(LegacyProjectDir(project), ProjectDir(project))
+	var errs []error
+	for _, legacy := range LegacyProjectDirs(project) {
+		if err := Migrate(legacy, ProjectDir(project)); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errors.Join(errs...)
 }
 
 // Migrate imports a legacy directory once. Completed imports are not replayed
@@ -208,7 +261,7 @@ func ensureDir(path string, mode os.FileMode) (bool, error) {
 // publish stages a complete file and publishes it with an exclusive hard link.
 // A competing migrator wins or loses atomically; neither can expose a partial file.
 func publish(dst string, r io.Reader, mode os.FileMode) error {
-	f, err := os.CreateTemp(filepath.Dir(dst), ".liveagent-migrate-*")
+	f, err := os.CreateTemp(filepath.Dir(dst), ".lightai-migrate-*")
 	if err != nil {
 		return err
 	}
@@ -236,6 +289,6 @@ func publish(dst string, r io.Reader, mode os.FileMode) error {
 // Report keeps migration failures visible in discovery APIs without error returns.
 func Report(err error) {
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "LiveAgent directory:", err)
+		fmt.Fprintln(os.Stderr, "LightAI directory:", err)
 	}
 }

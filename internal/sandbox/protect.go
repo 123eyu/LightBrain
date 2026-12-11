@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+
+	"github.com/Stack-Cairn/K-brain/internal/datapath"
 )
 
 // ProtectedPaths are the paths under a workspace that a later, unsandboxed
@@ -20,7 +22,12 @@ import (
 // listed too; Seatbelt and the Landlock supervisor keep them from being
 // created.
 func ProtectedPaths(root string) []string {
-	paths := []string{filepath.Join(root, ".liveagent"), filepath.Join(root, ".k-brain")}
+	paths := []string{
+		filepath.Join(root, datapath.LiveAgentDirName),
+		filepath.Join(root, datapath.UpstreamDirName),
+		filepath.Join(root, datapath.LegacyDirName),
+		filepath.Join(root, datapath.RenamedDirName),
+	}
 	return appendNew(paths, gitProtectedPaths(root)...)
 }
 

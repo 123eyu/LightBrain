@@ -34,10 +34,10 @@ func runSetupWizard(cfg *config.Config, stdin io.Reader, stderr io.Writer) error
 
 	fmt.Fprintln(w, "")
 	fmt.Fprintln(w, "Welcome to k-brain! First-run setup (Enter = skip/keep default).")
-	fmt.Fprintln(w, "Every choice is reversible later: ctrl+p, ~/.liveagent/config.json.")
+	fmt.Fprintln(w, "Every choice is reversible later: ctrl+p, ~/.lightai/config.json.")
 	fmt.Fprintln(w, "")
 
-	fmt.Fprintln(w, "Configure your API provider baseUrl, apiKey, and model IDs in ~/.liveagent/config.json.")
+	fmt.Fprintln(w, "Configure your API provider baseUrl, apiKey, and model IDs in ~/.lightai/config.json.")
 	fmt.Fprintln(w, permissionIntro)
 	setupPermissionDefault(cfg)
 
@@ -313,7 +313,7 @@ func onboard(cfg *config.Config, firstRun bool, r *bufio.Reader) (bool, error) {
 	if !interactiveTerminal() {
 		return onboardPrompts(cfg, firstRun, r)
 	}
-	configPath := "~/.liveagent/config.json"
+	configPath := "~/.lightai/config.json"
 	if dir, err := config.Dir(); err == nil {
 		configPath = filepath.Join(dir, "config.json")
 	}

@@ -50,7 +50,7 @@ func TestInstallTargetsTheScannedUserDirectory(t *testing.T) {
 func TestReloadRereadsStateSavedByAnotherManager(t *testing.T) {
 	isolatePluginHome(t)
 	project := t.TempDir()
-	writeManifest(t, filepath.Join(project, ".liveagent", "plugins", "probe"), `{"name":"probe","command":["x"],"enabled":true}`)
+	writeManifest(t, filepath.Join(project, ".lightai", "plugins", "probe"), `{"name":"probe","command":["x"],"enabled":true}`)
 	writer, err := New(project)
 	if err != nil {
 		t.Fatal(err)
@@ -72,7 +72,7 @@ func TestReloadRereadsStateSavedByAnotherManager(t *testing.T) {
 		t.Fatal("reload kept the stale enabled state")
 	}
 	// A save from the stale manager must not drop the other plugin's state.
-	writeManifest(t, filepath.Join(project, ".liveagent", "plugins", "other"), `{"name":"other","command":["x"],"enabled":true}`)
+	writeManifest(t, filepath.Join(project, ".lightai", "plugins", "other"), `{"name":"other","command":["x"],"enabled":true}`)
 	if err := reader.Reload(); err != nil {
 		t.Fatal(err)
 	}

@@ -24,10 +24,10 @@ func TestDefaultDirs(t *testing.T) {
 	t.Chdir(project)
 
 	want := []string{
-		filepath.Join(project, ".liveagent", "skills"),
+		filepath.Join(project, ".lightai", "skills"),
 		filepath.Join(project, ".agents", "skills"),
 		filepath.Join(project, ".claude", "skills"),
-		filepath.Join(home, ".liveagent", "skills"),
+		filepath.Join(home, ".lightai", "skills"),
 		filepath.Join(home, ".agents", "skills"),
 	}
 	if got := DefaultDirs(); !slices.Equal(got, want) {

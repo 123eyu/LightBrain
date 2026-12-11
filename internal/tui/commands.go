@@ -355,7 +355,7 @@ func (m *model) command(text string) (tea.Model, tea.Cmd) {
 	case "/skills", "/skill":
 		m.skillsCommand(fields[1:])
 	case "/auth":
-		m.append(errStyle.Render("auth was removed; configure baseUrl and apiKey in ~/.liveagent/config.json"))
+		m.append(errStyle.Render("auth was removed; configure baseUrl and apiKey in ~/.lightai/config.json"))
 	case "/model", "/model-for-session":
 		persist := fields[0] == "/model"
 		if len(fields) < 2 {

@@ -329,9 +329,7 @@ func sandboxMaskedDirs(sessionsDir string) []string {
 	if dir, err := config.Dir(); err == nil && dir != "" {
 		dirs = append(dirs, dir)
 	}
-	if home, err := os.UserHomeDir(); err == nil && home != "" {
-		dirs = append(dirs, filepath.Join(home, datapath.LegacyDirName))
-	}
+	dirs = append(dirs, datapath.LegacyUserDirs()...)
 	if sessionsDir != "" {
 		dirs = append(dirs, sessionsDir)
 	}

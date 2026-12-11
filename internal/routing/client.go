@@ -28,7 +28,7 @@ func ClientForProviderContext(ctx context.Context, prov config.Provider, name st
 		return nil, err
 	}
 	if strings.TrimSpace(key) == "" {
-		return nil, fmt.Errorf("no API key for provider %q (set apiKey in ~/.liveagent/config.json)", name)
+		return nil, fmt.Errorf("no API key for provider %q (set apiKey in ~/.lightai/config.json)", name)
 	}
 	headers := make(map[string]string, len(prov.CustomHeaders))
 	for _, h := range prov.CustomHeaders {

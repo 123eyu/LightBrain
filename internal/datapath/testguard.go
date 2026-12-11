@@ -9,7 +9,7 @@ import (
 
 // Under `go test` the data directory must never be the developer's real one:
 // tests that log (k-brain.log), save settings or cache provider state would
-// otherwise write into ~/.liveagent. A directory outside the system temporary
+// otherwise write into ~/.lightai. A directory outside the system temporary
 // directory is taken to be a real one and replaced by a temporary directory
 // private to the test process. Tests that point HOME or LIVEAGENT_HOME at
 // t.TempDir() are unaffected.

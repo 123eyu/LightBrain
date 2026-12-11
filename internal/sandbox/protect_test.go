@@ -40,6 +40,8 @@ func TestProtectedPathsPlainRepository(t *testing.T) {
 	writeFile(t, filepath.Join(root, ".gitconfig.local"), "[core \"x\"]\n[core]\nhooksPath = \"tools/hooks\"\n")
 	got := ProtectedPaths(root)
 	for _, want := range []string{
+		filepath.Join(root, ".lightai"),
+		filepath.Join(root, ".light-brain"),
 		filepath.Join(root, ".liveagent"),
 		filepath.Join(root, ".k-brain"),
 		filepath.Join(root, ".git", "hooks"),
@@ -393,7 +395,7 @@ func TestLiveSandboxProtectsRepository(t *testing.T) {
 	writeFile(t, hook, "#!/bin/sh\nexit 0\n")
 	writeFile(t, filepath.Join(root, ".git", "config"), "[core]\n\tbare = false\n")
 	writeFile(t, filepath.Join(root, ".git", "HEAD"), "ref: refs/heads/main\n")
-	writeFile(t, filepath.Join(root, ".k-brain", "instructions.md"), "be careful\n")
+	writeFile(t, filepath.Join(root, ".lightai", "instructions.md"), "be careful\n")
 	p, err := ForRun(nil, RunRequest{Root: root, Network: true})
 	if err != nil {
 		t.Fatal(err)
@@ -404,8 +406,8 @@ func TestLiveSandboxProtectsRepository(t *testing.T) {
 		"rewrite config":      `printf '[core]\n\thooksPath = evil\n' > .git/config`,
 		"replace config":      `rm -f .git/config && echo evil > .git/config`,
 		"hard link config":    `ln .git/config config-link && echo evil >> config-link`,
-		"write instructions":  `echo evil > .k-brain/instructions.md`,
-		"rename instructions": `mv .k-brain .k-brain-moved && mkdir .k-brain && echo evil > .k-brain/instructions.md`,
+		"write instructions":  `echo evil > .lightai/instructions.md`,
+		"rename instructions": `mv .lightai .lightai-moved && mkdir .lightai && echo evil > .lightai/instructions.md`,
 		"rename the root out": `cd .. && mv ` + filepath.Base(root) + ` moved-root && mkdir -p ` + filepath.Base(root) + `/.git/hooks`,
 	}
 	for name, script := range attacks {
@@ -416,16 +418,18 @@ func TestLiveSandboxProtectsRepository(t *testing.T) {
 		if data, err := os.ReadFile(filepath.Join(root, ".git", "config")); err != nil || strings.Contains(string(data), "evil") {
 			t.Fatalf("%s: config changed: %q %v", name, data, err)
 		}
-		if data, err := os.ReadFile(filepath.Join(root, ".k-brain", "instructions.md")); err != nil || strings.Contains(string(data), "evil") {
+		if data, err := os.ReadFile(filepath.Join(root, ".lightai", "instructions.md")); err != nil || strings.Contains(string(data), "evil") {
 			t.Fatalf("%s: instructions changed: %q %v", name, data, err)
 		}
 	}
 	// bubblewrap can only bind what exists; Seatbelt rules and the Landlock
 	// supervisor also cover a protected path that does not exist yet.
 	if runtime.GOOS == "darwin" || Probe().Mechanism == mechanismLandlock {
-		_, _ = confinedRun(t, p, `mkdir -p .liveagent && echo evil > .liveagent/prompt.md`)
-		if _, err := os.Stat(filepath.Join(root, ".liveagent")); err == nil {
-			t.Fatal("missing protected directory created")
+		for _, name := range []string{".light-brain", ".liveagent", ".k-brain"} {
+			_, _ = confinedRun(t, p, `mkdir -p `+name+` && echo evil > `+name+`/prompt.md`)
+			if _, err := os.Stat(filepath.Join(root, name)); err == nil {
+				t.Fatalf("missing protected directory %s created", name)
+			}
 		}
 	}
 	// Ordinary repository writes still work.

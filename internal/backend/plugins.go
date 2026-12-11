@@ -25,7 +25,7 @@ import (
 
 // PluginHost loads K-brain plugins (internal/plugins) for the backend the way
 // the CLI, terminal UI and ACP modes do: the user's plugins for every session,
-// and a workspace's own plugins (<workdir>/.liveagent/plugins) only while that
+// and a workspace's own plugins (<workdir>/.lightai/plugins) only while that
 // folder is trusted (config.TrustDecision). Trust is read on every use, so
 // granting or revoking it through /v1/trust takes effect on the next request
 // or turn.
@@ -226,7 +226,7 @@ func (h *PluginHost) waitChange(ctx context.Context, since uint64, wait time.Dur
 	}
 }
 
-var errWorkspacePluginRemove = errors.New("workspace plugins belong to the project; remove them from its .liveagent/plugins directory")
+var errWorkspacePluginRemove = errors.New("workspace plugins belong to the project; remove them from its .lightai/plugins directory")
 
 func (h *PluginHost) mutate(workdir string, change func(*plugins.Manager) error) error {
 	project := pluginProject(workdir)

@@ -289,7 +289,7 @@ func (m *model) appendTurnError(err error) {
 // noProviderCause names the provider that has no endpoint and the file and
 // setting that give it one.
 func (m *model) noProviderCause() string {
-	where := "~/.liveagent/config.json"
+	where := "~/.lightai/config.json"
 	if p, err := config.Path(); err == nil {
 		where = p
 	}

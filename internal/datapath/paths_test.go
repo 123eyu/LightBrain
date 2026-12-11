@@ -66,6 +66,55 @@ func TestResolveExplicitOverridesDoNotMigrateHome(t *testing.T) {
 	}
 }
 
+func TestMigrateProjectDirImportsEveryLegacyNameNewestFirst(t *testing.T) {
+	project := t.TempDir()
+	write := func(dir, file, body string) {
+		t.Helper()
+		if err := os.MkdirAll(dir, 0o700); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, file), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(filepath.Join(project, RenamedDirName, "prompts"), "ship.md", "renamed")
+	write(filepath.Join(project, UpstreamDirName, "prompts"), "ship.md", "upstream")
+	write(filepath.Join(project, LegacyDirName), "brain.md", "oldest")
+	write(filepath.Join(project, LiveAgentDirName, "prompts"), "keep.md", "current")
+
+	if got := ProjectDir(project); got != filepath.Join(project, ".lightai") {
+		t.Fatalf("ProjectDir() = %q", got)
+	}
+	if err := MigrateProjectDir(project); err != nil {
+		t.Fatal(err)
+	}
+	for path, want := range map[string]string{
+		filepath.Join(project, LiveAgentDirName, "prompts", "ship.md"): "renamed",
+		filepath.Join(project, LiveAgentDirName, "prompts", "keep.md"): "current",
+		filepath.Join(project, LiveAgentDirName, "brain.md"):           "oldest",
+	} {
+		data, err := os.ReadFile(path)
+		if err != nil || string(data) != want {
+			t.Fatalf("migrated %q = %q, %v", path, data, err)
+		}
+	}
+	for _, name := range legacyDirNames {
+		if _, err := os.Stat(filepath.Join(project, name)); err != nil {
+			t.Fatalf("legacy directory %s was removed: %v", name, err)
+		}
+	}
+	// A completed import is not replayed after the user removes a migrated file.
+	if err := os.Remove(filepath.Join(project, LiveAgentDirName, "brain.md")); err != nil {
+		t.Fatal(err)
+	}
+	if err := MigrateProjectDir(project); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(project, LiveAgentDirName, "brain.md")); !os.IsNotExist(err) {
+		t.Fatalf("completed import was replayed: %v", err)
+	}
+}
+
 func TestMigrateConcurrentNestedFiles(t *testing.T) {
 	root := t.TempDir()
 	src, dst := filepath.Join(root, "old"), filepath.Join(root, "new")

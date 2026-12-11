@@ -20,7 +20,7 @@ import (
 )
 
 // Custom themes are JSON files in the themes directory under the kn config
-// directory (~/.liveagent/themes/*.json). Each one names a built-in base and
+// directory (~/.lightai/themes/*.json). Each one names a built-in base and
 // overrides any of its tokens per variant:
 //
 //	{

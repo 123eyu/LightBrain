@@ -45,13 +45,13 @@ func TestProjectPromptFilesLoadAncestorInstructions(t *testing.T) {
 	if err := os.MkdirAll(child, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.MkdirAll(filepath.Join(root, ".liveagent"), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Join(root, ".lightai"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(root, "AGENTS.md"), []byte("# root\n- Root rule\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(root, ".liveagent", "brain.md"), []byte("- Root brain rule\n"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(root, ".lightai", "brain.md"), []byte("- Root brain rule\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(filepath.Join(child, "AGENTS.md"), []byte("- App rule\n"), 0o644); err != nil {

@@ -192,7 +192,7 @@ var chinese = map[string]string{
 	"Esc Esc — rewind the conversation":                                             "Esc Esc — 回退对话",
 	"  (%d/%d) type to filter · ↑/↓ select · Enter switch · Esc cancel":             "  (%d/%d) 输入筛选 · ↑/↓ 选择 · Enter 切换 · Esc 取消",
 	"  no models match ":                                                            "  没有匹配的模型：",
-	"no models configured in ~/.liveagent/config.json":                              "~/.liveagent/config.json 中尚未配置模型",
+	"no models configured in ~/.lightai/config.json":                                "~/.lightai/config.json 中尚未配置模型",
 	"  catalog stale for %s — /model refresh to pull newly announced models":        "  %s 的模型目录已过期 — 使用 /model refresh 刷新",
 	"  ↑/↓ select · Enter/←/→ apply · Esc back":                                     "  ↑/↓ 选择 · Enter/←/→ 应用 · Esc 返回",
 
@@ -550,7 +550,7 @@ var traditionalChinese = map[string]string{
 	"Esc Esc — rewind the conversation":                                             "Esc Esc — 回退對話",
 	"  (%d/%d) type to filter · ↑/↓ select · Enter switch · Esc cancel":             "  (%d/%d) 輸入篩選 · ↑/↓ 選擇 · Enter 切換 · Esc 取消",
 	"  no models match ":                                                            "  沒有匹配的模型：",
-	"no models configured in ~/.liveagent/config.json":                              "~/.liveagent/config.json 中尚未配置模型",
+	"no models configured in ~/.lightai/config.json":                                "~/.lightai/config.json 中尚未配置模型",
 	"  catalog stale for %s — /model refresh to pull newly announced models":        "  %s 的模型目錄已過期 — 使用 /model refresh 重新整理",
 	"  ↑/↓ select · Enter/←/→ apply · Esc back":                                     "  ↑/↓ 選擇 · Enter/←/→ 應用 · Esc 返回",
 

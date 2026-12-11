@@ -68,7 +68,7 @@ func promptText(data string) string {
 
 // hasProjectMarker reports whether dir is a project root, which ends the ancestor walk.
 func hasProjectMarker(dir string) bool {
-	for _, marker := range []string{".git", ".liveagent"} {
+	for _, marker := range []string{".git", ".lightai", ".liveagent"} {
 		if info, err := os.Stat(filepath.Join(dir, marker)); err == nil && info.IsDir() {
 			return true
 		}
@@ -119,7 +119,7 @@ func ProjectPromptFiles(wd string) []PromptFile {
 // user-level compatibility files first, then each directory from the project root down
 // to wd. Within a directory the order is AGENTS.md, CLAUDE.md, .claude/CLAUDE.md,
 // CLAUDE.local.md, .claude/CLAUDE.local.md, .cursorrules, .cursor/rules and finally the
-// native .liveagent/brain.md, so later (deeper, more local) files win on conflicts.
+// native .lightai/brain.md, so later (deeper, more local) files win on conflicts.
 //
 // A file reachable through several names (symlinks, hard links, case-insensitive
 // filesystems) and a file whose text repeats an earlier one are included once.

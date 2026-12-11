@@ -154,7 +154,7 @@ func (m *model) promptsCommand(args []string) {
 	}
 	m.loadPrompts(len(args) == 1)
 	var b strings.Builder
-	b.WriteString("Prompt templates\nGlobal: ~/.liveagent/prompts/*.md\nProject: .liveagent/prompts/*.md (trusted projects only)\n")
+	b.WriteString("Prompt templates\nGlobal: ~/.lightai/prompts/*.md\nProject: .lightai/prompts/*.md (trusted projects only)\n")
 	if !m.promptCatalog.trusted {
 		b.WriteString("Project templates disabled: project is not trusted.\n")
 	}
