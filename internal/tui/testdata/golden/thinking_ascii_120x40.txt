@@ -1,0 +1,40 @@
+|> Why is the build slow?
+
+= Thought for 3s
+
+* Coverage runs twice.
+
+|> Can we skip one?
+
+= Thought for 12s
+  Dropping the plain run keeps coverage.
+  CI reads only the coverage report.
+
+* Yes: drop the plain run.
+
+|> And the lint step?
+
+  It could run on changed ones.
+  That needs the diff base.
+  Which CI already has
+
+  | Thinking...                                                                                   #73 - Esc to interrupt
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+  > busy - type to queue (sent after this reply)
+   Normal                                                                                           kimi-k3-fast - * off

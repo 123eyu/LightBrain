@@ -1,0 +1,18 @@
+# preparing
+  [38;5;80m⠋[0m [38;5;80mPreparing…[0m                 [38;5;245m42s · Esc[0m
+# waiting
+  [38;5;80m⠋[0m [38;5;80mWaiting for the model…[0m     [38;5;245m44s · Esc[0m
+# thinking
+  [38;5;80m⠋[0m [38;5;80mThinking…[0m[38;5;245m  4s[0m              [38;5;245m46s · Esc[0m
+# writing
+  [38;5;80m⠋[0m [38;5;80mWriting…[0m                   [38;5;245m42s · Esc[0m
+# tool
+  [38;5;80m⠋[0m [38;5;80mRunning a tool…[0m[38;5;245m  3s[0m        [38;5;245m45s · Esc[0m
+# retrying
+  [1;38;5;179m![0m [38;5;179mRetrying in 4s (3/8) · ov…[0m [38;5;245m42s · Esc[0m
+# compacting
+  [38;5;80m⠋[0m [38;5;80mCompacting context…[0m[38;5;245m  9s[0m    [38;5;245m51s · Esc[0m
+# approval
+  [1;38;5;179m◇[0m [38;5;179mWaiting for your approval[0m        [38;5;245m42s[0m
+# interrupt
+  [38;5;80m⠋[0m [38;5;80mPreparing…[0m              [38;5;245m42s · Ctrl+C[0m

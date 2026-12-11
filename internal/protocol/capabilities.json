@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "kind": "capability-registry",
+  "repository": "Stack-Cairn/K-brain",
+  "protocol": {"name": "kbrain.agent", "major": 1},
+  "notes": "firstRelease is the earliest published tag containing evidenceCommit, checked with `git tag --contains`. Compare kinds: eq = frozen value, gte = monotonic integer, members = string list membership, object = fixed-shape object.",
+  "capabilities": [
+    {
+      "name": "session_queue",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.16",
+      "evidenceCommit": "2f1fab7",
+      "missing": "Do not take over backend queues; existing queues keep their owner."
+    },
+    {
+      "name": "computer_session_approval",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.17",
+      "evidenceCommit": "093cb92",
+      "missing": "Hide session-wide approval; confirm each computer action."
+    },
+    {
+      "name": "memory_switch",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.20",
+      "evidenceCommit": "e16f1fa",
+      "missing": "Do not send the memory switch field; keep the saved value."
+    },
+    {
+      "name": "image_model_toggle",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.20",
+      "evidenceCommit": "ee59580",
+      "missing": "Do not send model-level image toggles; keep legacy probing."
+    },
+    {
+      "name": "session_exists",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.22",
+      "evidenceCommit": "85dd9dd",
+      "missing": "Use the existing migration check; never treat unknown as absent."
+    },
+    {
+      "name": "session_changes",
+      "type": "integer",
+      "compare": "gte",
+      "value": 2,
+      "firstRelease": "v0.107.6-beta.23",
+      "evidenceCommit": "482fd2d",
+      "missing": "Disable incremental sync and fall back to full refresh."
+    },
+    {
+      "name": "ai_review_per_run",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.25",
+      "evidenceCommit": "1d9c4ab",
+      "missing": "Do not send review_scope; keep the global AI approval setting visible (it applies to every permission mode and auto review needs a configured reviewer model)."
+    },
+    {
+      "name": "permission_rules",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.27",
+      "evidenceCommit": "73dc417",
+      "missing": "Ignore permission.requested suggestion; offer only allow once (and the computer session grant), send allow_always without scope, hide the permission rules settings and ignore permission.auto_resolved."
+    },
+    {
+      "name": "readonly_auto_allow",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.6-beta.27",
+      "evidenceCommit": "73dc417",
+      "missing": "Expect read-only tools and commands to prompt in normal mode; set an explicit allow policy to skip those prompts."
+    },
+    {
+      "name": "permission_modes",
+      "type": "string[]",
+      "compare": "members",
+      "value": ["normal", "plan", "auto_edit", "full_access", "always", "auto_review"],
+      "firstRelease": "v0.107.6-beta.15",
+      "evidenceCommit": "aebc32b",
+      "missing": "Block a send whose saved mode is unsupported; let the user pick per-call confirmation."
+    },
+    {
+      "name": "image",
+      "type": "object",
+      "compare": "object",
+      "value": {"supported": "boolean", "version": "kbrain.image.v1"},
+      "firstRelease": "v0.107.6-beta.12",
+      "evidenceCommit": "b1fe9f0",
+      "missing": "Disable image UI; supported may change at runtime and bumps capabilityRevision."
+    },
+    {
+      "name": "run_sandbox",
+      "type": "object",
+      "compare": "object",
+      "value": {"supported": "boolean", "version": "kbrain.sandbox.v1", "mechanism": "string", "platform": "string", "network_control": "boolean", "read_masking": "boolean", "path_protection": "boolean", "modes": "string[]"},
+      "firstRelease": "v0.107.16",
+      "evidenceCommit": "1971bcd",
+      "missing": "Disable sandbox modes and never send options.sandbox; the backend would ignore it and run commands unconfined."
+    },
+    {
+      "name": "subagent_transcripts",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.19",
+      "evidenceCommit": "pending",
+      "missing": "Keep subagents as plain tool rows: no live transcript, no /subagents endpoints and no stop button; subagent payloads lack parent_tool_call_id."
+    },
+    {
+      "name": "sandbox_setup",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.21",
+      "evidenceCommit": "pending",
+      "missing": "Hide the sandbox setup action: run_sandbox has no setup_available or setup_hint and POST /v1/sandbox/setup does not exist; point Windows users at `kn sandbox setup` instead."
+    },
+    {
+      "name": "question_selected_labels",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.23",
+      "evidenceCommit": "pending",
+      "missing": "Never send selected_labels (an older backend rejects the answer with 400 for the unknown field): answer a multi-select question with its labels joined by \", \" in selected_label and custom: true, and expect no question_answers in history."
+    },
+    {
+      "name": "mcp_elicitation",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.26",
+      "evidenceCommit": "pending",
+      "missing": "Never send options.mcp_elicitation (an older backend rejects the run with 400 for the unknown field) and show no elicitation forms: MCP servers cannot ask the user for input, and tool calls carry no elicitations in history."
+    },
+    {
+      "name": "host_bridge",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.28",
+      "evidenceCommit": "pending",
+      "missing": "Do not register a host bridge (PUT /v1/host-bridge does not exist) and expect no host_bridge status in health: runs have no ReadTerminal for desktop terminals and no TunnelManager."
+    },
+    {
+      "name": "ssh_manager",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.28",
+      "evidenceCommit": "pending",
+      "missing": "Do not send SSH hosts to /v1/settings/ssh (it does not exist) and expect no SSHManager tool in runs: keep SSH sessions on the desktop."
+    },
+    {
+      "name": "skill_packs",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.28",
+      "evidenceCommit": "pending",
+      "missing": "Skills nested in skill packs are not found (only <root>/<name>/SKILL.md): /v1/skills items have no pack or shadowed and there is no shadowed list. Hide pack toggles and never send packs to PUT /v1/skills/settings (an older backend rejects it with 400 for the unknown field)."
+    },
+    {
+      "name": "background_tool",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.28",
+      "evidenceCommit": "pending",
+      "missing": "Offer no way to move a running command to the background (POST /v1/sessions/{id}/runs/{run_id}/tools/{tool_call_id}/background does not exist): a foreground Bash call runs until it ends, times out or the run is cancelled."
+    },
+    {
+      "name": "session_archive",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.28",
+      "evidenceCommit": "pending",
+      "missing": "Never send archived on the session list, snapshots, changes or workdirs (an older backend ignores it and returns only unarchived sessions); archived sessions cannot be listed, so hide the archived view and its unarchive action, and treat a missing archived field on a summary as false."
+    },
+    {
+      "name": "memory_organizer_settings",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.28",
+      "evidenceCommit": "pending",
+      "missing": "Hide the organizer schedule setting and never send memoryOrganizer in PUT /v1/settings (an older backend rejects the request with 400 for the unknown field); the organizer runs on the backend's -memory-organizer-interval (default 24h) and changing it needs a restart."
+    },
+    {
+      "name": "session_external_runs",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.30",
+      "evidenceCommit": "pending",
+      "missing": "Session summaries never carry external_run and the session list notices sessions the kn terminal UI writes only on its 30-second full scan (or a rescan), after the turn ends; runs started by another process are not refused, so show no external-run indicator and expect no 409 for a session running elsewhere."
+    },
+    {
+      "name": "web_search_fallback",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.33",
+      "evidenceCommit": "pending",
+      "missing": "Web search is provider-native only: enable the search switch only for openai-responses, anthropic-messages and google-generative-ai providers (a Chat Completions run with options.search enabled fails), expect no nativeWebSearchSupported on providers, and never send webSearch in PUT /v1/settings (an older backend rejects the request with 400 for the unknown field)."
+    },
+    {
+      "name": "usage_stats",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.34",
+      "evidenceCommit": "pending",
+      "missing": "GET /v1/usage/stats is not served (the request returns 404); hide cross-session usage statistics and show only the per-session usage from session summaries and usage.updated."
+    },
+    {
+      "name": "folder_trust",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.40",
+      "evidenceCommit": "pending",
+      "missing": "/v1/trust is not served (requests return 404); hide the folder trust control and tell the user to trust the folder by opening it once in the kn terminal UI. Project prompt templates and project slash commands stay hidden until then."
+    },
+    {
+      "name": "plugins",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.42",
+      "evidenceCommit": "pending",
+      "missing": "/v1/plugins is not served (requests return 404) and backend sessions load no plugins; hide the plugin manager and tell the user to manage plugins with `kn plugin` in a terminal."
+    },
+    {
+      "name": "plugin_ui",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.42",
+      "evidenceCommit": "pending",
+      "missing": "Plugins cannot declare UI panels (a plugin.json with a ui section fails to load), contributes.ui is absent and /v1/plugin-assets is not served; show no plugin panels."
+    },
+    {
+      "name": "mcp_apps",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.42",
+      "evidenceCommit": "pending",
+      "missing": "tool.result has no ui_resource and /v1/sessions/{id}/mcp-ui is not served; show MCP tool results as text only."
+    },
+    {
+      "name": "html_previews",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.42",
+      "evidenceCommit": "pending",
+      "missing": "options.html_previews is ignored: the model is not told about html preview blocks, no preview.created events are sent and /v1/sessions/{id}/previews is not served; render html blocks as code."
+    },
+    {
+      "name": "mcp_apps_structured_content",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "tool.result ui_resource has no tool_name, result or result_url, history tool_calls[] carry no ui_resource and POST /v1/mcp/tools/call returns no result; send the view only the text output and do not re-render MCP App views from history."
+    },
+    {
+      "name": "mcp_tool_visibility",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "_meta.ui.visibility is ignored: app-only tools are offered to the model, GET /v1/mcp/tools has no audience filter or visibility field and POST /v1/mcp/tools/call ignores caller; filter app-only tools in the client and refuse tools a view may not call."
+    },
+    {
+      "name": "mcp_tool_call_approval",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/mcp/tools/call runs tools under an \"ask\" policy without approval and returns no status; ask the user before every such call."
+    },
+    {
+      "name": "mcp_tool_server_ids",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "GET /v1/mcp/tools serverId is the name key (it differs from the configured id for ids that are not simple names), and serverKey, serverToolName and a display-name serverLabel are absent; derive the configured id from the client's own settings."
+    },
+    {
+      "name": "plugin_tool_names",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "Plugin tools are named plugin_<id>_<tool> even when the id contains \"_\" (such tools fail to run), contributes.toolDetails is absent and POST /v1/plugins/{id}/tools/call takes only the plugin.json tool name; strip the plugin_<id>_ prefix to call a tool."
+    },
+    {
+      "name": "plugin_ui_errors",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "contributes.ui[] has no errorCode or error and a failed plugin asset is a plain 404 with no X-K-Brain-Asset-Error header or host.panelLoadError notification; detect broken panels with a load timeout."
+    },
+    {
+      "name": "plugin_manifest_unknown_fields",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.43",
+      "evidenceCommit": "pending",
+      "missing": "A plugin.json with a field this backend does not know fails to load and is reported in errors; avoid newer manifest fields."
+    },
+    {
+      "name": "filesystem_mention_list",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.45",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/fs rejects action mention_list with 422 \"unsupported filesystem action\" (and an older one rejects the query field with 400): build @ mention candidates from action list, which applies no ignore rules, or keep the desktop's own file index."
+    },
+    {
+      "name": "history_import_prefix_update",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.47",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/migrations/liveagent-history answers 409 whenever an existing import of the same source has a different fingerprint, even when the stored copy is only missing the newest messages, and a 409 has no errorCode or reason; treat every 409 as a permanent conflict for that source version."
+    },
+    {
+      "name": "conversation_references",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.49",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/sessions/{id}/runs rejects options.referenced_conversations with 400 (unknown field) and runs have no ReadConversation tool; LiveAgent hides conversation references from the @ menu and sends no conversation: links."
+    },
+    {
+      "name": "child_sessions",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.52",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/sessions rejects parent_session_id and origin with 400 (unknown field); summaries have no parent_session_id, origin or depth, and ReadConversation only reads explicitly referenced conversations. LiveAgent hides the child-session entry points and drops both fields from create requests."
+    },
+    {
+      "name": "model_child_sessions",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.52",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/sessions/{id}/runs rejects options.child_sessions and child_session_limit with 400 (unknown field), runs have no StartSession tool, permission requests carry no detail, and summaries have no active_run or delegation. LiveAgent drops both options, never shows the child-session suggestion card and does not reattach to runs it did not start."
+    },
+    {
+      "name": "child_reports",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.52",
+      "evidenceCommit": "pending",
+      "missing": "Child sessions do not report back: no message carries child_reports, summaries have no pending_child_reports or child_reports_held, run terminal events have no parent_run, and a finished delegated task does not start a run in its parent. LiveAgent hides the report notice rows and the pending-report list and does not follow parent runs."
+    },
+    {
+      "name": "session_roles",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.52",
+      "evidenceCommit": "pending",
+      "missing": "/v1/roles answers 404, POST /v1/sessions rejects role_id with 400 (unknown field), and summaries have no role. LiveAgent hides the roles settings section and the composer role picker and drops role_id from create requests."
+    },
+    {
+      "name": "agent_roles",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.52",
+      "evidenceCommit": "pending",
+      "missing": "POST /v1/sessions/{id}/runs rejects options.agent_roles and options.referenced_roles with 400 (unknown field), StartSession has no role argument and lists no roles, and start-session permission details carry no role. LiveAgent hides the role category of the @ menu and drops agent_roles and referenced_roles from run options."
+    },
+    {
+      "name": "role_avatar_icons",
+      "type": "integer",
+      "compare": "eq",
+      "value": 1,
+      "firstRelease": "v0.107.54",
+      "evidenceCommit": "pending",
+      "missing": "/v1/roles rejects avatar.icon with 400 (unknown field), and role snapshots and summaries carry no icon. LiveAgent offers the emoji avatars only and drops icon from the avatars it writes."
+    }
+  ]
+}

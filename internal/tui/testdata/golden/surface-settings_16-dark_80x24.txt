@@ -1,0 +1,24 @@
+❯ Settings                                                                 1/19
+  / type to filter
+────────────────────────────────────────────────────────────────────────────────
+  Display
+❯ Theme             colour scheme for the transcript and chrome            auto
+  Density           compact folds tool output and drops blank rows  comfortable
+  Content width     widest the transcript is laid out                       off
+  Language          interface language                                       en
+  Thinking tokens   show model reasoning in the transcript                  off
+  Mouse capture     wheel scroll and click-to-copy inside kn                 on
+  Vim mode          modal editing in the composer: Esc for normal mode, i … off
+  Option as Alt     read macOS Option+letter characters as Alt shortcuts    off
+  Ancient mode      classical vertical layout for replies                   off
+  Inline mode       transcript in the terminal's scrollback                 off
+  Browser driver    automation engine that drives Chrome                    rod
+
+  Agent
+  ↓ 8 more
+────────────────────────────────────────────────────────────────────────────────
+  Theme  auto
+  colour scheme for the transcript and chrome
+  ←/→ change · Enter opens its picker · /theme
+────────────────────────────────────────────────────────────────────────────────
+  ↑/↓ select · ←/→ change · Enter toggle or open · Esc close

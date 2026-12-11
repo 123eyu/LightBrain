@@ -1,0 +1,18 @@
+# preparing
+  ⠋ Preparing…                 [2m42s · Esc[0m
+# waiting
+  ⠋ Waiting for the model…     [2m44s · Esc[0m
+# thinking
+  ⠋ Thinking…[2m  4s[0m              [2m46s · Esc[0m
+# writing
+  ⠋ Writing…                   [2m42s · Esc[0m
+# tool
+  ⠋ Running a tool…[2m  3s[0m        [2m45s · Esc[0m
+# retrying
+  [1m![0m [1mRetrying in 4s (3/8) · ov…[0m [2m42s · Esc[0m
+# compacting
+  ⠋ Compacting context…[2m  9s[0m    [2m51s · Esc[0m
+# approval
+  [1m◇[0m [1mWaiting for your approval[0m        [2m42s[0m
+# interrupt
+  ⠋ Preparing…              [2m42s · Ctrl+C[0m

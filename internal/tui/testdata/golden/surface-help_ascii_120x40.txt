@@ -1,0 +1,40 @@
+> Keyboard shortcuts                                                                                              1/109
+  [Keys]  Commands
+  / type to filter
+------------------------------------------------------------------------------------------------------------------------
+  Anywhere
+> Shift+Tab                                 cycle the permission mode
+  Ctrl+T                                    focus the subagent dock
+  Ctrl+] / Alt+T                            expand or collapse the top panel (goal, plan, subagents); a click on it...
+  Ctrl+O                                    show or hide thinking tokens
+  Ctrl+F / Alt+O                            expand or collapse the last tool result
+  Ctrl+G                                    edit the draft in an external editor
+  Ctrl+V                                    paste an image
+  Ctrl+L                                    redraw the screen
+  PgUp / PgDn                               scroll the transcript
+  Ctrl+C Ctrl+C                             quit
+  Ctrl+P                                    open the command palette
+  F2                                        open settings
+  Shift+Up / Alt+Up                         focus the transcript, a block at a time
+  F1                                        open this cheatsheet (? only on an empty composer)
+
+  Composer
+  Tab                                       complete a command, path or mention
+  Ctrl+J / Shift+Enter / Alt+Enter          insert a newline
+  Esc Esc                                   clear the draft
+  End / Ctrl+End                            back to the newest output
+  Enter                                     send the message
+  Up                                        previous prompt from history
+  Down / Ctrl+N                             next prompt from history
+  Alt+B / Alt+<-                            move one word left
+  Ctrl+Z / Ctrl+_                           undo the last draft edit
+  Alt+Z                                     redo the draft edit
+  Ctrl+W / Alt+Backspace                    cut the word before the cursor
+  Ctrl+U                                    cut to the start of the line
+  Down 83 more
+------------------------------------------------------------------------------------------------------------------------
+  Shift+Tab  cycle the permission mode
+  Shift+Tab - cycle Normal / Plan / Auto review / Always allow
+  context: Anywhere
+------------------------------------------------------------------------------------------------------------------------
+  Tab switch tab - Up/Down select - type to filter - Esc close

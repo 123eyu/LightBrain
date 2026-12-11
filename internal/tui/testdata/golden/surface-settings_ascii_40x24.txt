@@ -1,0 +1,24 @@
+> Settings                         1/19
+  / type to filter
+----------------------------------------
+  Display
+> Theme          colour scheme ... auto
+  Density        compact... comfortable
+  Content width  widest the tran... off
+  Language       interface language  en
+  Thinking t...  show model reas... off
+  Mouse capture  wheel scroll and... on
+  Vim mode       modal editing i... off
+  Option as Alt  read macOS Opti... off
+  Ancient mode   classical verti... off
+  Inline mode    transcript in t... off
+  Browser dr...  automation engi... rod
+
+  Down 8 more
+----------------------------------------
+  Theme  auto
+  colour scheme for the transcript and
+  chrome
+  <-/-> change - Enter opens its pick...
+----------------------------------------
+  Up/Down select - <-/-> change - Ent...
