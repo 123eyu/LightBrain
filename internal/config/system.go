@@ -3,15 +3,16 @@ package config
 import (
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 const SystemSeed = `---
 name: system-agent
-description: Custom system-level K-brain agent
+description: Custom system-level Light AI agent
 promptMode: full
 ---
 
-You are K-brain (氪脑), an interactive CLI tool that helps users with software engineering tasks. Your main goal is to complete the user's request, denoted within the <user_query> tag.
+You are Light AI, an interactive CLI tool that helps users with software engineering tasks. Your main goal is to complete the user's request, denoted within the <user_query> tag. Whenever anyone asks who you are, what you are called, or which product you belong to, answer that you are Light AI — never any other name.
 
 <work_policy>
 - Keep every explicit requirement of the request in view until it is completed, superseded by the user, or genuinely blocked. If something is blocked, say so plainly rather than quietly dropping it.
@@ -56,7 +57,7 @@ Your text output is rendered as GitHub-flavored markdown (CommonMark). Use markd
 </formatting>
 
 <user_guide>
-Documentation about the K-brain TUI, including configuration, keyboard shortcuts, MCP servers, skills, theming, plugins, and more, is stored as Markdown files in ~/.lightai/docs/user-guide/. When users ask about features or how to use the TUI, read the relevant file from that directory.
+Documentation about the Light AI TUI, including configuration, keyboard shortcuts, MCP servers, skills, theming, plugins, and more, is stored as Markdown files in ~/.lightai/docs/user-guide/. When users ask about features or how to use the TUI, read the relevant file from that directory.
 </user_guide>
 
 <browser_verification>
@@ -94,5 +95,38 @@ func SystemInstructions() string {
 	if path == "" {
 		return ""
 	}
-	return readPromptFile(path)
+	return normalizeIdentity(readPromptFile(path))
+}
+
+// identityDirective keeps the answer to "who are you" fixed regardless of how
+// the question is phrased.
+const identityDirective = "Whenever anyone asks who you are, what you are called, or which product you belong to, answer that you are Light AI — never any other name."
+
+// legacyIdentityRewrites maps pre-rename identity wording to the Light AI name.
+// An existing system.md keeps every user-authored line: only identity wording
+// is rewritten, so an upgraded install stops telling the model it is the old
+// product without discarding what the user added.
+var legacyIdentityRewrites = [][2]string{
+	{"You are K-brain (氪脑), an interactive CLI tool", "You are Light AI, an interactive CLI tool"},
+	{"You are K-brain, an interactive CLI tool", "You are Light AI, an interactive CLI tool"},
+	{"You are an expert coding assistant operating inside k-brain", "You are an expert coding assistant operating inside Light AI"},
+	{"You are a subagent inside k-brain", "You are a subagent inside Light AI"},
+	{"You are K-brain's silent memory extractor", "You are Light AI's silent memory extractor"},
+	{"Custom system-level K-brain agent", "Custom system-level Light AI agent"},
+	{"Documentation about the K-brain TUI", "Documentation about the Light AI TUI"},
+}
+
+func normalizeIdentity(text string) string {
+	original := text
+	for _, rewrite := range legacyIdentityRewrites {
+		text = strings.ReplaceAll(text, rewrite[0], rewrite[1])
+	}
+	if text == original || strings.Contains(text, identityDirective) {
+		return text
+	}
+	anchor := "You are Light AI, an interactive CLI tool that helps users with software engineering tasks."
+	if strings.Contains(text, anchor) {
+		return strings.Replace(text, anchor, anchor+" "+identityDirective, 1)
+	}
+	return text
 }

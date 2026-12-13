@@ -36,7 +36,7 @@ return 'workflow done: ' + r.filter(Boolean).length + ' agents'`
 		json.NewDecoder(r.Body).Decode(&req)
 		w.Header().Set("Content-Type", "text/event-stream")
 
-		isSub := len(req.Messages) > 0 && strings.Contains(req.Messages[0].Content, "You are a subagent inside k-brain")
+		isSub := len(req.Messages) > 0 && strings.Contains(req.Messages[0].Content, "You are a subagent inside Light AI")
 		if isSub {
 			subCalls.Add(1)
 			fmt.Fprint(w, `data: {"choices":[{"delta":{"content":"sub report"},"finish_reason":"stop"}]}`+"\n\n")
@@ -119,7 +119,7 @@ func schemaServer(t *testing.T, calls *atomic.Int64, callArgs string) *httptest.
 		var req ai.Request
 		json.NewDecoder(r.Body).Decode(&req)
 		w.Header().Set("Content-Type", "text/event-stream")
-		isSub := len(req.Messages) > 0 && strings.Contains(req.Messages[0].Content, "You are a subagent inside k-brain")
+		isSub := len(req.Messages) > 0 && strings.Contains(req.Messages[0].Content, "You are a subagent inside Light AI")
 		if !isSub {
 			fmt.Fprint(w, "data: [DONE]\n\n")
 			return

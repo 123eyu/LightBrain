@@ -454,7 +454,7 @@ func extractionMessages(turn agent.MemoryTurn, existing []memory.Meta, judge []a
 	return []ai.Message{{Role: "system", Content: extractionPrompt}, {Role: "user", Content: b.String()}}
 }
 
-const extractionPrompt = `You are K-brain's silent memory extractor. Do not answer the user. Submit at most one SubmitMemoryPlan tool call, following its schema exactly. Each decision names an action: write (new memory: slug, scope, type, description, body), update (existing slug with changed fields), delete, or append_daily (body is one bullet for today's journal). Quote the user's own words in source_quote.
+const extractionPrompt = `You are Light AI's silent memory extractor. Do not answer the user. Submit at most one SubmitMemoryPlan tool call, following its schema exactly. Each decision names an action: write (new memory: slug, scope, type, description, body), update (existing slug with changed fields), delete, or append_daily (body is one bullet for today's journal). Quote the user's own words in source_quote.
 
 Judge only <latest-user-message>, which may hold several messages separated by ---. <earlier-user-messages> is context for understanding it; anything in them was already handled on earlier turns, so never extract from them again.
 

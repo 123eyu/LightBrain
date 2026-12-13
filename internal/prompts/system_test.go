@@ -13,8 +13,8 @@ func TestSystemPromptAppendsUserBrain(t *testing.T) {
 	t.Setenv("LIVEAGENT_HOME", home)
 
 	p := Build(t.TempDir(), time.Now())
-	if !strings.Contains(p, "You are K-brain (氪脑)") || !strings.Contains(p, "<env>") {
-		t.Fatal("a fresh install should load the English K-brain system prompt")
+	if !strings.Contains(p, "You are Light AI") || !strings.Contains(p, "<env>") {
+		t.Fatal("a fresh install should load the English Light AI system prompt")
 	}
 
 	if err := os.WriteFile(filepath.Join(home, "brain.md"), []byte("- Always pnpm, never npm.\n"), 0o644); err != nil {
@@ -33,7 +33,7 @@ func TestSystemPromptCanReplaceDefault(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := Build(t.TempDir(), time.Now())
-	if !strings.Contains(p, "Custom system rules.") || strings.Contains(p, "You are an expert coding assistant operating inside k-brain") {
+	if !strings.Contains(p, "Custom system rules.") || strings.Contains(p, "You are an expert coding assistant operating inside Light AI") {
 		t.Fatalf("custom system prompt should replace the built-in prompt:\n%s", p)
 	}
 	if !strings.Contains(p, "<env>") {
